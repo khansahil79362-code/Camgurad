@@ -1,0 +1,16 @@
+name: camguard
+description: CamGuard EMF and Wi-Fi Scanner
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sensors_plus: ^6.1.0
+  network_info_plus: ^6.1.0
+
+flutter:
+  uses-material-design: true
