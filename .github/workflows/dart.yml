@@ -26,7 +26,11 @@ jobs:
 
       - name: Generate Android project & add Wi-Fi permissions
         run: |
+          cp lib/main.dart main_backup.dart
+          cp pubspec.yaml pubspec_backup.yaml
           flutter create . --project-name camguard --platforms=android
+          mv -f main_backup.dart lib/main.dart
+          mv -f pubspec_backup.yaml pubspec.yaml
           sed -i '/<application/i \    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />' android/app/src/main/AndroidManifest.xml
 
       - name: Get packages
